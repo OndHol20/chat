@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat - Messages</title>
+    <link rel="stylesheet" href="/chat.css" />
+  </head>
+  <body>
+    <nav>
+      <div><%= name %></div>
+      <a href="/logout">
+        <button>Odhlásit se</button>
+      </a>
+    </nav>
+    <main v-scope @vue:mounted="onMount">
+      <div
+        class="message"
+        v-for="item in messages"
+        :class="{ owned: item.owned }"
+        v-cloak
+      >
+        <div class="avatar" :style="{ background: item.color }">
+          <i data-lucide="user"></i>
+        </div>
+        <div class="content">
+          <div class="name">{{ item.name }}</div>
+          <div class="text">{{ item.text }}</div>
+        </div>
+      </div>
+      <div class="fill"></div>
+      <form @submit="onSend">
+        <input
+          name="message"
+          type="text"
+          class="textbox"
+          placeholder="Message..."
+          v-model="text"
+        />
+        <button type="submit" class="send-btn">
+          <i data-lucide="send-horizontal" class="send-icon"></i>
+        </button>
+      </form>
+    </main>
+    <script type="module" src="/chat.js"></script>
+  </body>
+</html>
