@@ -30,7 +30,7 @@ app.use(
     secret: "123",
     resave: false,
     saveUninitialized: false,
-    store: new SqliteStore({ db: "sessions.db" }),
+    store: new SqliteStore({ db: "/data/sessions.db" }),
   }),
 );
 
