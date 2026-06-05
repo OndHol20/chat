@@ -1,10 +1,11 @@
 {
   "name": "chat",
-  "module": "index.ts",
+  "module": "app.js",
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "bun --hot app.js"
+    "dev": "bun --hot app.js",
+    "start": "bun app.js"
   },
   "devDependencies": {
     "@types/bun": "latest"
